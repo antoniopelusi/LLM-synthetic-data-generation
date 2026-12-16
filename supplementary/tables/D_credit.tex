@@ -1,0 +1,191 @@
+\begin{table}[H]
+\centering
+\scriptsize
+		\caption{Generation reliability on Credit Card Transactions.}
+		\label{tab:app_reliability_credit}
+			\begin{adjustbox}{max width=\textwidth,center}
+\begin{tabular}{llrrrr}
+				\toprule
+				Model & Strategy & Valid & Errors & Error rate (\%) & Total attempts \\
+				\midrule
+				GReaT & 10\% rows    & 10,000 & $0.0 {\pm} 0.0$ & $0.00 {\pm} 0.00$ & $10{,}000.0 {\pm} 0.0$  \\
+				CTGAN & 10\% rows           & 10,000 & $0.0 {\pm} 0.0$ & $0.00 {\pm} 0.00$ & $10{,}000.0 {\pm} 0.0$  \\
+				\midrule
+				Qwen2.5-7B & ICL zero-shot       & 10,000 & $122.3 {\pm} 5.5$ & $1.21 {\pm} 0.05$ & $10{,}122.3 {\pm} 5.5$  \\
+				Qwen2.5-7B & ICL 1 demo     & 10,000 & $3.0 {\pm} 1.0$ & $0.03 {\pm} 0.01$ & $10{,}003.0 {\pm} 1.0$  \\
+				Qwen2.5-7B & ICL 5 demos     & 10,000 & $0.0 {\pm} 0.0$ & $0.00 {\pm} 0.00$ & $10{,}000.0 {\pm} 0.0$  \\
+				Qwen2.5-7B & ICL 10 demos    & 10,000 & $1.0 {\pm} 0.0$ & $0.01 {\pm} 0.00$ & $10{,}001.0 {\pm} 0.0$  \\
+                Qwen2.5-7B & ICL 50 demos    & 10,000 & $0.0 {\pm} 0.0$ & $0.00 {\pm} 0.00$ & $10{,}000.0 {\pm} 0.0$  \\
+                Qwen2.5-7B & ICL 100 demos    & 10,000 & $0.0 {\pm} 0.0$ & $0.00 {\pm} 0.00$ & $10{,}000.0 {\pm} 0.0$  \\
+				Qwen2.5-7B & LoRA 10\%       & 10,000 & $0.0 {\pm} 0.0$ & $0.00 {\pm} 0.00$ & $10{,}000.0 {\pm} 0.0$  \\
+				Qwen2.5-7B & LoRA 50\%       & 10,000 & $0.0 {\pm} 0.0$ & $0.00 {\pm} 0.00$ & $10{,}000.0 {\pm} 0.0$  \\
+				\midrule
+				Mistral-7B & ICL zero-shot       & 10,000 & $375.0 {\pm} 20.7$ & $3.61 {\pm} 0.19$ & $10{,}375.0 {\pm} 20.7$  \\
+				Mistral-7B & ICL 1 demo     & 10,000 & $145.7 {\pm} 19.1$ & $1.44 {\pm} 0.19$ & $10{,}145.7 {\pm} 19.1$  \\
+				Mistral-7B & ICL 5 demos     & 10,000 & $93.3 {\pm} 12.5$ & $0.92 {\pm} 0.12$ & $10{,}093.3 {\pm} 12.5$  \\
+				Mistral-7B & ICL 10 demos    & 10,000 & $126.0 {\pm} 14.9$ & $1.24 {\pm} 0.15$ & $10{,}126.0 {\pm} 14.9$  \\
+                Mistral-7B & ICL 50 demos    & 10,000 & $1{,}593.7 {\pm} 274.8$ & $13.71 {\pm} 2.07$ & $11{,}593.7 {\pm} 274.8$  \\
+                Mistral-7B & ICL 100 demos    & 10,000 & $466.0 {\pm} 88.8$ & $4.45 {\pm} 0.81$ & $10{,}466.0 {\pm} 88.8$  \\
+				Mistral-7B & LoRA 10\%       & 10,000 & $6{,}959.3 {\pm} 751.7$ & $40.96 {\pm} 2.69$ & $16{,}959.3 {\pm} 751.7$  \\
+				Mistral-7B & LoRA 50\%       & 0 & $1{,}000.0 {\pm} 0.0$ & $100.00 {\pm} 0.00$ & $1{,}000.0 {\pm} 0.0$  \\
+				\bottomrule
+			\end{tabular}
+\end{adjustbox}
+	\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+		\caption{Per-feature numerical TVD on Credit Card Transactions.}
+		\label{tab:app_numerical_tvd_credit}
+			\begin{adjustbox}{max width=\textwidth,center}
+\begin{tabular}{llrrrrrrr}
+				\toprule
+				Model & Strategy & amt & city\_pop & lat & long & merch\_lat & merch\_long & unix\_time \\
+				\midrule
+				GReaT & 10\% rows   & $0.013 {\pm} 0.006$ & $0.052 {\pm} 0.001$ & $0.122 {\pm} 0.003$ & $0.089 {\pm} 0.004$ & $0.121 {\pm} 0.002$ & $0.092 {\pm} 0.002$ & $0.975 {\pm} 0.001$  \\
+				CTGAN & 10\% rows          & $0.054 {\pm} 0.000$ & $0.117 {\pm} 0.009$ & $0.112 {\pm} 0.003$ & $0.217 {\pm} 0.008$ & $0.084 {\pm} 0.006$ & $0.201 {\pm} 0.023$ & $0.974 {\pm} 0.001$  \\
+				\midrule
+				Qwen2.5-7B & ICL zero-shot    & $0.050 {\pm} 0.001$ & $0.420 {\pm} 0.018$ & $0.521 {\pm} 0.010$ & $0.614 {\pm} 0.038$ & $0.453 {\pm} 0.013$ & $0.652 {\pm} 0.036$ & $0.736 {\pm} 0.065$  \\
+				Qwen2.5-7B & ICL 1 demo  & $0.002 {\pm} 0.001$ & $0.179 {\pm} 0.006$ & $0.250 {\pm} 0.046$ & $0.366 {\pm} 0.006$ & $0.232 {\pm} 0.023$ & $0.420 {\pm} 0.023$ & $0.603 {\pm} 0.029$  \\
+				Qwen2.5-7B & ICL 5 demos  & $0.018 {\pm} 0.004$ & $0.032 {\pm} 0.009$ & $0.222 {\pm} 0.009$ & $0.275 {\pm} 0.051$ & $0.223 {\pm} 0.009$ & $0.330 {\pm} 0.021$ & $0.492 {\pm} 0.025$  \\
+				Qwen2.5-7B & ICL 10 demos & $0.100 {\pm} 0.001$ & $0.049 {\pm} 0.006$ & $0.223 {\pm} 0.008$ & $0.314 {\pm} 0.021$ & $0.178 {\pm} 0.016$ & $0.279 {\pm} 0.020$ & $0.333 {\pm} 0.061$  \\
+                Qwen2.5-7B & ICL 50 demos  & $0.009 {\pm} 0.004$ & $0.024 {\pm} 0.000$ & $0.222 {\pm} 0.011$ & $0.200 {\pm} 0.003$ & $0.191 {\pm} 0.012$ & $0.192 {\pm} 0.002$ & $0.299 {\pm} 0.007$  \\
+                Qwen2.5-7B & ICL 100 demos & $0.008 {\pm} 0.004$ & $0.092 {\pm} 0.002$ & $0.231 {\pm} 0.001$ & $0.253 {\pm} 0.004$ & $0.214 {\pm} 0.006$ & $0.227 {\pm} 0.014$ & $0.311 {\pm} 0.009$  \\
+				Qwen2.5-7B & LoRA 10\%    & $0.009 {\pm} 0.003$ & $0.015 {\pm} 0.006$ & $0.044 {\pm} 0.001$ & $0.042 {\pm} 0.002$ & $0.038 {\pm} 0.005$ & $0.040 {\pm} 0.002$ & $0.078 {\pm} 0.003$  \\
+				Qwen2.5-7B & LoRA 50\%    & $0.006 {\pm} 0.002$ & $0.015 {\pm} 0.005$ & $0.030 {\pm} 0.001$ & $0.044 {\pm} 0.001$ & $0.030 {\pm} 0.002$ & $0.031 {\pm} 0.001$ & $0.068 {\pm} 0.002$  \\
+				\midrule
+				Mistral-7B & ICL zero-shot    & $0.009 {\pm} 0.002$ & $0.718 {\pm} 0.007$ & $0.528 {\pm} 0.008$ & $0.592 {\pm} 0.039$ & $0.389 {\pm} 0.011$ & $0.618 {\pm} 0.028$ & $0.000 {\pm} 0.000$  \\
+				Mistral-7B & ICL 1 demo  & $0.009 {\pm} 0.001$ & $0.065 {\pm} 0.008$ & $0.214 {\pm} 0.010$ & $0.328 {\pm} 0.029$ & $0.214 {\pm} 0.002$ & $0.315 {\pm} 0.016$ & $0.000 {\pm} 0.000$  \\
+				Mistral-7B & ICL 5 demos  & $0.009 {\pm} 0.003$ & $0.073 {\pm} 0.005$ & $0.172 {\pm} 0.003$ & $0.168 {\pm} 0.008$ & $0.160 {\pm} 0.010$ & $0.166 {\pm} 0.011$ & $0.201 {\pm} 0.005$  \\
+				Mistral-7B & ICL 10 demos & $0.010 {\pm} 0.003$ & $0.057 {\pm} 0.002$ & $0.141 {\pm} 0.015$ & $0.150 {\pm} 0.003$ & $0.153 {\pm} 0.005$ & $0.167 {\pm} 0.004$ & $0.252 {\pm} 0.018$  \\
+                Mistral-7B & ICL 50 demos  & $0.009 {\pm} 0.002$ & $0.076 {\pm} 0.004$ & $0.174 {\pm} 0.002$ & $0.124 {\pm} 0.001$ & $0.193 {\pm} 0.001$ & $0.116 {\pm} 0.001$ & $0.355 {\pm} 0.012$  \\
+                Mistral-7B & ICL 100 demos & $0.009 {\pm} 0.001$ & $0.081 {\pm} 0.004$ & $0.150 {\pm} 0.005$ & $0.130 {\pm} 0.003$ & $0.136 {\pm} 0.008$ & $0.154 {\pm} 0.017$ & $0.325 {\pm} 0.018$  \\
+				Mistral-7B & LoRA 10\%    & $0.008 {\pm} 0.004$ & $0.073 {\pm} 0.003$ & $0.224 {\pm} 0.005$ & $0.211 {\pm} 0.001$ & $0.118 {\pm} 0.003$ & $0.150 {\pm} 0.002$ & $0.361 {\pm} 0.016$  \\
+				\bottomrule
+			\end{tabular}
+\end{adjustbox}
+	\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+		\caption{Per-feature categorical TVD on Credit Card Transactions.}
+		\label{tab:app_categorical_tvd_credit}
+			\begin{adjustbox}{max width=\textwidth,center}
+\begin{tabular}{llrrrr}
+				\toprule
+				Model & Strategy & category & gender & job & state \\
+				\midrule
+				GReaT & 10\% rows   & $0.284 {\pm} 0.007$ & $0.052 {\pm} 0.003$ & $0.609 {\pm} 0.007$ & $0.145 {\pm} 0.006$  \\
+				CTGAN & 10\% rows          & $0.136 {\pm} 0.005$ & $0.143 {\pm} 0.037$ & $0.301 {\pm} 0.019$ & $0.122 {\pm} 0.011$  \\
+				\midrule
+				Qwen2.5-7B & ICL zero-shot    & $0.679 {\pm} 0.021$ & $0.121 {\pm} 0.003$ & $1.000 {\pm} 0.000$ & $0.715 {\pm} 0.014$  \\
+				Qwen2.5-7B & ICL 1 demo  & $0.689 {\pm} 0.010$ & $0.397 {\pm} 0.018$ & $0.994 {\pm} 0.002$ & $0.460 {\pm} 0.027$  \\
+				Qwen2.5-7B & ICL 5 demos  & $0.595 {\pm} 0.057$ & $0.505 {\pm} 0.061$ & $0.994 {\pm} 0.008$ & $0.397 {\pm} 0.046$  \\
+				Qwen2.5-7B & ICL 10 demos & $0.629 {\pm} 0.011$ & $0.435 {\pm} 0.067$ & $0.986 {\pm} 0.014$ & $0.401 {\pm} 0.034$  \\
+                Qwen2.5-7B & ICL 50 demos  & $0.472 {\pm} 0.006$ & $0.267 {\pm} 0.009$ & $0.910 {\pm} 0.006$ & $0.286 {\pm} 0.003$  \\
+                Qwen2.5-7B & ICL 100 demos & $0.314 {\pm} 0.005$ & $0.060 {\pm} 0.001$ & $0.826 {\pm} 0.003$ & $0.312 {\pm} 0.002$  \\
+				Qwen2.5-7B & LoRA 10\%    & $0.050 {\pm} 0.003$ & $0.002 {\pm} 0.001$ & $0.155 {\pm} 0.001$ & $0.054 {\pm} 0.000$  \\
+				Qwen2.5-7B & LoRA 50\%    & $0.049 {\pm} 0.003$ & $0.005 {\pm} 0.003$ & $0.142 {\pm} 0.002$ & $0.048 {\pm} 0.003$  \\
+				\midrule
+				Mistral-7B & ICL zero-shot    & $0.558 {\pm} 0.021$ & $0.001 {\pm} 0.001$ & $1.000 {\pm} 0.000$ & $0.744 {\pm} 0.039$  \\
+				Mistral-7B & ICL 1 demo  & $0.530 {\pm} 0.017$ & $0.388 {\pm} 0.016$ & $0.982 {\pm} 0.003$ & $0.337 {\pm} 0.012$  \\
+				Mistral-7B & ICL 5 demos  & $0.411 {\pm} 0.028$ & $0.271 {\pm} 0.008$ & $0.963 {\pm} 0.013$ & $0.315 {\pm} 0.013$  \\
+				Mistral-7B & ICL 10 demos & $0.501 {\pm} 0.026$ & $0.311 {\pm} 0.020$ & $0.959 {\pm} 0.005$ & $0.297 {\pm} 0.021$  \\
+                Mistral-7B & ICL 50 demos  & $0.406 {\pm} 0.014$ & $0.215 {\pm} 0.005$ & $0.943 {\pm} 0.006$ & $0.258 {\pm} 0.007$  \\
+                Mistral-7B & ICL 100 demos & $0.327 {\pm} 0.006$ & $0.059 {\pm} 0.000$ & $0.904 {\pm} 0.001$ & $0.230 {\pm} 0.003$  \\
+				Mistral-7B & LoRA 10\%    & $0.070 {\pm} 0.004$ & $0.113 {\pm} 0.009$ & $0.586 {\pm} 0.011$ & $0.244 {\pm} 0.007$  \\
+				\bottomrule
+			\end{tabular}
+\end{adjustbox}
+	\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+		\caption{Aggregate mean TVD on Credit Card Transactions.}
+		\label{tab:app_aggregate_tvd_credit}
+			\begin{adjustbox}{max width=\textwidth,center}
+\begin{tabular}{llrrr}
+				\toprule
+				Model & Strategy & Numerical TVD & Categorical TVD & Total TVD \\
+				\midrule
+				GReaT & 10\% rows   & $0.209 {\pm} 0.001$ & $0.272 {\pm} 0.002$ & $0.232 {\pm} 0.002$  \\
+				CTGAN & 10\% rows          & $0.251 {\pm} 0.005$ & $0.176 {\pm} 0.017$ & $0.224 {\pm} 0.007$  \\
+				\midrule
+				Qwen2.5-7B & ICL zero-shot    & $0.492 {\pm} 0.020$ & $0.629 {\pm} 0.009$ & $0.542 {\pm} 0.016$  \\
+				Qwen2.5-7B & ICL 1 demo  & $0.293 {\pm} 0.009$ & $0.635 {\pm} 0.012$ & $0.417 {\pm} 0.004$  \\
+				Qwen2.5-7B & ICL 5 demos  & $0.228 {\pm} 0.008$ & $0.623 {\pm} 0.012$ & $0.371 {\pm} 0.007$  \\
+				Qwen2.5-7B & ICL 10 demos & $0.211 {\pm} 0.008$ & $0.613 {\pm} 0.017$ & $0.357 {\pm} 0.008$  \\
+                Qwen2.5-7B & ICL 50 demos  & $0.162 {\pm} 0.003$ & $0.484 {\pm} 0.005$ & $0.279 {\pm} 0.002$  \\
+                Qwen2.5-7B & ICL 100 demos & $0.191 {\pm} 0.004$ & $0.378 {\pm} 0.002$ & $0.259 {\pm} 0.003$  \\
+				Qwen2.5-7B & LoRA 10\%    & $0.038 {\pm} 0.001$ & $0.065 {\pm} 0.001$ & $0.048 {\pm} 0.001$  \\
+				Qwen2.5-7B & LoRA 50\%    & $0.032 {\pm} 0.001$ & $0.061 {\pm} 0.002$ & $0.043 {\pm} 0.001$  \\
+				\midrule
+				Mistral-7B & ICL zero-shot & $0.408 {\pm} 0.010$ & $0.576 {\pm} 0.011$ & $0.469 {\pm} 0.007$ \\
+				Mistral-7B & ICL 1 demo & $0.164 {\pm} 0.009$ & $0.559 {\pm} 0.005$ & $0.307 {\pm} 0.005$ \\
+				Mistral-7B & ICL 5 demos & $0.136 {\pm} 0.004$ & $0.490 {\pm} 0.012$ & $0.264 {\pm} 0.006$ \\
+				Mistral-7B & ICL 10 demos & $0.133 {\pm} 0.004$ & $0.517 {\pm} 0.007$ & $0.273 {\pm} 0.005$ \\
+                Mistral-7B & ICL 50 demos & $0.149 {\pm} 0.002$ & $0.455 {\pm} 0.005$ & $0.261 {\pm} 0.002$ \\
+                Mistral-7B & ICL 100 demos & $0.141 {\pm} 0.006$ & $0.380 {\pm} 0.002$ & $0.228 {\pm} 0.005$ \\
+				Mistral-7B & LoRA 10\%    & $0.164 {\pm} 0.003$ & $0.253 {\pm} 0.006$ & $0.196 {\pm} 0.004$  \\
+				\bottomrule
+			\end{tabular}
+\end{adjustbox}
+	\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+		\caption{Original-data proximity and membership inference metrics on Credit Card Transactions. Loss-MIA is n/a where the attack was not run.}
+		\label{tab:app_privacy_credit}
+			\begin{adjustbox}{max width=\textwidth,center}
+\begin{tabular}{llrrrr}
+				\toprule
+				Model & Strategy & DCR ratio & Near-duplicate numerical records (\%) & DCR-MIA AUC & Loss-MIA AUC \\
+				\midrule
+				GReaT & 10\% rows   & $1.729 {\pm} 0.030$ & $0.00 {\pm} 0.00$ & $0.500 {\pm} 0.002$ & n/a \\
+				CTGAN & 10\% rows          & $10.395 {\pm} 1.380$ & $0.00 {\pm} 0.00$ & $0.502 {\pm} 0.002$ & n/a \\
+				\midrule
+				Qwen2.5-7B & ICL zero-shot    & $9.373 {\pm} 0.160$ & $0.00 {\pm} 0.00$ & $0.501 {\pm} 0.001$ & $0.499 {\pm} 0.001$ \\
+				Qwen2.5-7B & ICL 1 demo  & $4.467 {\pm} 0.263$ & $0.00 {\pm} 0.00$ & $0.504 {\pm} 0.001$ & $0.497 {\pm} 0.001$ \\
+				Qwen2.5-7B & ICL 5 demos  & $4.130 {\pm} 0.218$ & $0.00 {\pm} 0.00$ & $0.501 {\pm} 0.001$ & $0.497 {\pm} 0.002$ \\
+				Qwen2.5-7B & ICL 10 demos & $19.630 {\pm} 0.507$ & $0.08 {\pm} 0.02$ & $0.501 {\pm} 0.001$ & $0.497 {\pm} 0.002$ \\
+                Qwen2.5-7B & ICL 50 demos  & $6.544 {\pm} 0.249$ & $7.95 {\pm} 1.54$ & $0.502 {\pm} 0.001$ & $0.500 {\pm} 0.002$ \\
+                Qwen2.5-7B & ICL 100 demos & $7.966 {\pm} 0.115$ & $11.03 {\pm} 4.45$ & $0.502 {\pm} 0.001$ & $0.499 {\pm} 0.002$ \\
+				Qwen2.5-7B & LoRA 10\%    & $0.863 {\pm} 0.004$ & $0.10 {\pm} 0.03$ & $0.501 {\pm} 0.001$ & $0.497 {\pm} 0.002$ \\
+				Qwen2.5-7B & LoRA 50\%    & $0.857 {\pm} 0.005$ & $0.05 {\pm} 0.00$ & $0.502 {\pm} 0.001$ & $0.503 {\pm} 0.002$ \\
+				\midrule
+				Mistral-7B & ICL zero-shot    & $37.232 {\pm} 0.329$ & $0.00 {\pm} 0.00$ & $0.502 {\pm} 0.002$ & $0.502 {\pm} 0.002$ \\
+				Mistral-7B & ICL 1 demo  & $3.642 {\pm} 0.068$ & $0.00 {\pm} 0.00$ & $0.502 {\pm} 0.001$ & $0.499 {\pm} 0.002$ \\
+				Mistral-7B & ICL 5 demos  & $1.213 {\pm} 0.056$ & $0.00 {\pm} 0.00$ & $0.502 {\pm} 0.001$ & $0.500 {\pm} 0.001$ \\
+				Mistral-7B & ICL 10 demos & $1.894 {\pm} 0.150$ & $0.00 {\pm} 0.00$ & $0.502 {\pm} 0.001$ & $0.499 {\pm} 0.002$ \\
+                Mistral-7B & ICL 50 demos  & $3.305 {\pm} 0.047$ & $0.00 {\pm} 0.00$ & $0.499 {\pm} 0.001$ & $0.500 {\pm} 0.002$ \\
+                Mistral-7B & ICL 100 demos & $1.368 {\pm} 0.050$ & $0.00 {\pm} 0.00$ & $0.499 {\pm} 0.001$ & $0.498 {\pm} 0.002$ \\
+				Mistral-7B & LoRA 10\%    & $0.953 {\pm} 0.004$ & $0.00 {\pm} 0.00$ & $0.503 {\pm} 0.001$ & $0.500 {\pm} 0.001$ \\
+				\bottomrule
+			\end{tabular}
+\end{adjustbox}
+	\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+		\caption{Inter-feature correlation errors on Credit Card Transactions (selected configurations; ICL and LoRA rows use Qwen2.5-7B).}
+		\label{tab:app_correlation_credit}
+			\begin{adjustbox}{max width=\textwidth,center}
+\begin{tabular}{lrrl}
+				\toprule
+				Strategy & Max error & Total error & Worst pair \\
+				\midrule
+				GReaT, 10\% rows & $0.15 {\pm} 0.01$ & $0.83 {\pm} 0.05$ & \texttt{amt} $\leftrightarrow$ \texttt{is\_fraud}   \\
+				CTGAN, 10\% rows      & $0.62 {\pm} 0.01$ & $2.86 {\pm} 0.12$ & \texttt{long} $\leftrightarrow$ \texttt{merch\_long}   \\
+				\midrule
+				ICL zero-shot    & $0.40 {\pm} 0.00$ & $4.48 {\pm} 0.13$ & \texttt{lat} $\leftrightarrow$ \texttt{long}, \texttt{merch\_lat} $\leftrightarrow$ \texttt{merch\_long}   \\
+				ICL 10 demos & $0.12 {\pm} 0.01$ & $2.28 {\pm} 0.18$ & \texttt{lat} $\leftrightarrow$ \texttt{long}, \texttt{merch\_lat} $\leftrightarrow$ \texttt{merch\_long}   \\
+				LoRA 50\%    & $0.15 {\pm} 0.01$ & $0.82 {\pm} 0.04$ & \texttt{amt} $\leftrightarrow$ \texttt{is\_fraud}   \\
+				\bottomrule
+			\end{tabular}
+\end{adjustbox}
+	\end{table}

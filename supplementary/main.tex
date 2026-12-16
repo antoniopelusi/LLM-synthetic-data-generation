@@ -1,0 +1,60 @@
+% Supplementary material of "Categorical Prior Lock-in" (Appendices A-D, Figures S1-S4, Tables S1-S19).
+% Standalone: compile this file (main.tex of this folder) to obtain the supplementary PDF,
+% which the main paper cites as supplementary/appendix.pdf.
+\documentclass[sigconf]{acmart}
+\usepackage{adjustbox}
+\usepackage{float}
+\usepackage{listings}
+\lstset{basicstyle=\scriptsize\ttfamily,breaklines=true,columns=fullflexible,keepspaces=true}
+
+\setlength{\emergencystretch}{3em}
+\settopmatter{printfolios=false}\setcopyright{none}
+\title{Supplementary material: Categorical Prior Lock-in}
+
+\begin{document}
+\pagestyle{empty}
+
+% Appendices A (hyperparameters) and B (prompt) were moved here from the main
+% paper to respect the 10-page limit. Their floats are lettered (A1, B1) so
+% that the S-numbers of Appendices C and D are unchanged.
+\onecolumn
+\appendix
+
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{8pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\setlength{\@dblfptop}{0pt}
+\setlength{\@dblfpsep}{8pt}
+\setlength{\@dblfpbot}{0pt plus 1fil}
+\makeatother
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.92}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.8}
+\setcounter{topnumber}{4}
+\setcounter{dbltopnumber}{4}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+
+% \renewcommand\thetable{A\arabic{table}}\renewcommand\thefigure{A\arabic{figure}}
+% \setcounter{table}{0}\setcounter{figure}{0}
+
+% \renewcommand\thetable{B\arabic{table}}\renewcommand\thefigure{B\arabic{figure}}
+% \setcounter{table}{0}\setcounter{figure}{0}
+
+% Appendices C and D: S-numbered figures and tables (S1-S3, S1-S18)
+\renewcommand\thetable{S\arabic{table}}\renewcommand\thefigure{S\arabic{figure}}
+\setcounter{table}{0}\setcounter{figure}{0}
+% \setcounter{section}{2}
+\input{A_hyperparameters}
+\input{B_prompt}
+\input{C_figures}
+\input{D_results}
+
+\end{document}
