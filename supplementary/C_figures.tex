@@ -1,0 +1,28 @@
+\section{Additional figures}
+\label{app:figures}
+
+The location, distance and correlation-heatmap figures are shown for Credit, the only dataset with geographic coordinates.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_geodistribution.pdf}
+\caption{Geographic distribution across generation strategies (Credit, Qwen2.5-7B).}
+\label{fig:geodistribution}
+\Description{Four scatter plots of transaction locations by longitude and latitude: the original data, then synthetic data from zero-shot ICL, ICL with 10 demonstrations, and LoRA 50\%.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_geodistance.pdf}
+\caption{Geographic distance across generation strategies (Credit, Qwen2.5-7B).}
+\label{fig:geodistance}
+\Description{Three plots of geographic distance, one for each of zero-shot ICL, ICL with 10 demonstrations, and LoRA 50\%.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_heatmap.pdf}
+\caption{Correlation heatmap across generation strategies (Credit, Qwen2.5-7B).}
+\label{fig:heatmap}
+\Description{Three correlation heatmaps, one for each of zero-shot ICL, ICL with 10 demonstrations, and LoRA 50\%.}
+\end{figure}

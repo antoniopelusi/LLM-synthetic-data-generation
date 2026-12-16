@@ -1,0 +1,65 @@
+\section{Prompt}
+\label{app:prompt}
+The base prompt consists of system instructions, a schema definition and a set of generation constraints. Figure~\ref{fig:prompt} shows the prompt of the Credit dataset; the prompts of Adult and Bank have the same structure and their own schema. ICL configurations with demonstrations append an examples section to the same prompt, and LoRA-adapted models are prompted with the base prompt without examples.
+
+\begin{figure*}
+\begin{lstlisting}
+---SYSTEM---
+You are a synthetic data generator API. Output ONLY a valid JSON object.
+No thinking, no reasoning, no explanation, no text before or after.
+Any output outside the JSON block is a failure.
+
+---USER---
+Generate EXACTLY one NEW synthetic credit card transaction record.
+
+# SCHEMA
+
+## Numeric
+
+| Field | Type | Range | Distribution | Relations |
+|---|---|---|---|---|
+| Unnamed: 0 | int | [0, 1296674] | - | - |
+| cc_num | int | [60416207185, 4992346398065154048] | - | - |
+| amt | float | [1.00, 28948.90], 2 decimals | q25=9.65, median=47.52, q75=83.14, mean=70.35 | - |
+| lat | float | [20.027, 66.693] | q25=34.620, median=39.354, q75=41.940, mean=38.538 | consistent with city, state, zip |
+| long | float | [-165.672, -67.950] | q25=-96.798, median=-87.477, q75=-80.158, mean=-90.226 | consistent with city, state, zip; strongly negatively correlated with zip |
+| city_pop | int | [23, 2906700] | q25=743, median=2456, q75=20328, mean=88824.44 | consistent with city |
+| unix_time | int | [1325376018, 1371816817] | q25=1338750742, median=1349249747, q75=1359385376, mean=1349243636.73 | - |
+| merch_lat | float | [19.028, 67.510] | q25=34.734, median=39.366, q75=41.957, mean=38.537 | differs from lat by less than 1.0 degree |
+| merch_long | float | [-166.671, -66.951] | q25=-96.897, median=-87.438, q75=-80.237, mean=-90.226 | differs from long by less than 1.0 degree |
+
+## Categorical
+
+| Field | Type | Values | Distribution | Relations |
+|---|---|---|---|---|
+| category | str | "gas_transport", "grocery_pos", "home", "shopping_pos", "kids_pets", "shopping_net", "entertainment", "food_dining", "personal_care", "health_fitness", "misc_pos", "misc_net", "grocery_net", "travel" | - | - |
+| gender | str | "F", "M" | - | - |
+| job | str | realistic English job title | - | - |
+| state | str | 2-letter US state code | - | consistent with city, zip, lat, long |
+| is_fraud | int | 0, 1 | 0: 99.42%, 1: 0.58% | - |
+
+## Text
+
+| Field | Type | Format / description | Relations |
+|---|---|---|---|
+| merchant | str | "fraud_[Surname] LLC" / "PLC" / "Ltd" / "Inc" / "Group", "fraud_[Surname]-[Surname]", "fraud_[Surname], [Surname] and [Surname]", "fraud_[Surname] and Sons" | - |
+| first | str | common US first name | - |
+| last | str | common US surname | - |
+| street | str | "<number> <Name> <street type>", optionally followed by "Suite <n>" or "Apt. <n>" | - |
+| city | str | US city | consistent with state, zip, lat, long |
+| dob | str | "YYYY-MM-DD", birth years 1924-2005 | age at the transaction date (unix_time) between 7 and 89 years |
+| trans_num | str | exactly 32 lowercase hexadecimal characters, no dashes | - |
+| zip | str | string of digits, no leading zeros | consistent with state; low zip (East Coast) goes with long near -70, high zip (West Coast) with long near -120 |
+| merch_zipcode | str | string of digits, no leading zeros; "" when absent (present in 84.9% of records), never null | close to zip (median difference about 400) |
+
+# CONSTRAINTS
+1. Output must be strictly valid JSON: all numeric values must be plain numbers with no leading zeros, no underscores, no thousand separators, and no code-like syntax of any kind.
+2. zip and merch_zipcode MUST always be JSON strings. Output "" (empty string) for merch_zipcode when the value is absent; never use JSON null, the string "null", or NaN.
+
+---ASSISTANT (reply prefix)---
+```json
+\end{lstlisting}
+\caption{Base prompt of the Credit dataset, shown as used for Qwen2.5-7B with LoRA. The same base prompt is used for both models and all configurations of the dataset.}
+\label{fig:prompt}
+\Description{Plain-text listing of the prompt of the Credit dataset: a system message, a user message with the schema and the constraints, and the assistant turn that opens the JSON block.}
+\end{figure*}

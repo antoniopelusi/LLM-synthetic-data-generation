@@ -1,0 +1,16 @@
+# Dependencies for the prompt-ablation experiments (ablations/)
+#
+# Setup:  python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+# Usage:  .venv/bin/python run_expA_freq.py --dataset adult --dry-run
+#
+# --- dataset retrieval (required for all experiments) ---
+pandas>=2.0
+datasets>=2.19          # Credit + Adult from the Hugging Face Hub
+kagglehub>=0.2          # Bank from Kaggle (needs KAGGLE_USERNAME/KAGGLE_KEY
+                        # or ~/.kaggle/kaggle.json)
+
+# --- generation (only needed without --dry-run; requires a CUDA GPU) ---
+torch>=2.2
+transformers>=4.44
+accelerate>=0.30        # device_map="auto"
+tqdm>=4.66

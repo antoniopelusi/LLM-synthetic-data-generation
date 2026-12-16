@@ -1,0 +1,39 @@
+\section{Hyperparameters}
+\label{app:hyperparameters}
+
+Table~\ref{tab:hyperparameters} lists the generation and LoRA fine-tuning parameters.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Hyperparameters of generation and LoRA fine-tuning.}
+\label{tab:hyperparameters}
+\begin{adjustbox}{max width=\columnwidth,center}
+\begin{tabular}{ll}
+\toprule
+Parameter & Value \\
+\midrule
+\multicolumn{2}{l}{Generation} \\
+Temperature ($T$) & 0.8 \\
+Top-$p$ & 0.95 \\
+Repetition penalty & 1.05 \\
+Maximum new tokens & 1,024 \\
+\midrule
+\multicolumn{2}{l}{LoRA fine-tuning} \\
+LoRA rank ($r$) & 16 \\
+LoRA alpha & 32 \\
+LoRA dropout & 0.05 \\
+Target modules & All linear layers \\
+Optimizer & AdamW, weight decay 0 \\
+Gradient clipping & Maximum norm 1.0 (batch gradient) \\
+Learning rate & $1 \times 10^{-4}$ \\
+Training batch size & 8 \\
+Epochs & 1 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+During generation, each call produces one record.
+
+Model weights are loaded in the checkpoint's native precision (no quantization); the trainable adapter parameters are cast to float32. Each LoRA training example consists of the base prompt as context and the JSON record as target, and the loss is computed on the target tokens only. The training subsets are sampled from the table with the run seed.
